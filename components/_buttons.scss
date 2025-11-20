@@ -1,0 +1,59 @@
+@use '../abstracts' as *;
+@use 'sass:color';
+
+.btn-base {
+  padding: 10px 20px;
+  border-radius: $radius;
+  cursor: pointer;
+  border: none;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+// .btn-primary {
+//   @extend .btn-base;
+//   background: $primary;
+//   color: white;
+
+//   &:hover {
+//     background: color.adjust($primary, $lightness: -10%);
+//   }
+// }
+
+// .btn-secondary {
+//   @extend .btn-base;
+//   background: $secondary;
+//   color: #fff;
+
+//   &:hover {
+//     background: color.adjust($secondary, $lightness: -10%);
+//   }
+// }
+
+// .btn-danger {
+//   @extend .btn-base;
+//   background: $danger;
+//   color: white;
+
+//   &:hover {
+//     background: color.adjust($danger, $lightness: -10%);
+//   }
+// }
+
+$button-types: (
+  primary: $primary,
+  secondary: $secondary,
+  danger: $danger
+);
+
+@each $name, $color in $button-types {
+  .btn-#{$name} {
+    @extend .btn-base;
+    background: $color;
+    color: white;
+    
+    &:hover {
+    background: color.adjust($color, $lightness: -10%);
+    }
+  }
+}

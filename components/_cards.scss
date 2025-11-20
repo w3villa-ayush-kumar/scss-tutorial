@@ -1,0 +1,81 @@
+@use '../abstracts' as *;
+@use 'sass:color';
+
+.card {
+
+  @include flex-center;
+
+  width: 350px;
+  height: 200px;
+  background: #eee;
+
+  border: {
+    width: 2px;
+    style: solid;
+    color: purple;
+  }
+
+  border-radius: $radius;
+  margin: auto;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    margin-bottom: 10px;
+  }
+
+  p {
+    margin-bottom: 20px;
+  }
+
+  .btn {
+    font-size: 15px;
+    padding: 10px 20px;
+    border: none;
+    background: $primary;
+    color: white;
+    border-radius: $radius;
+    cursor: pointer;
+
+    transition: {
+      property: background, transform;
+      duration: 0.3s;
+      timing-function: ease;
+    }
+
+    &:hover {
+      background: color.adjust($primary, $lightness: -40%);
+      transform: scale(1.05);
+    }
+  }
+}
+
+.card-base {
+  padding: 20px;
+  border-radius: $radius;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin: 20px 0px;
+}
+
+.card-product {
+  @extend .card-base;
+  border-left: 5px solid $primary;
+}
+
+// .card-profile {
+//   @extend .card-base;
+//   border-left: 5px solid #20bf6b;
+// }
+
+$block: "profile";
+$modifier: "hover";
+
+.card-#{$block} {
+  @extend .card-base;
+  border-left: 5px solid #20bf6b;
+
+  &:#{$modifier} {
+    border: 2px solid green;
+  }
+}

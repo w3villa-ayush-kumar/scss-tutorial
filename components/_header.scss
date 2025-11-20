@@ -1,0 +1,11 @@
+@use '../abstracts' as *;
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+
+  h1 {
+    font-size: 32px;
+    color: $primary;
+  }
+}

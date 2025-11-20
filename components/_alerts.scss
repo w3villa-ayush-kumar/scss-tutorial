@@ -1,0 +1,27 @@
+@use '../abstracts' as *;
+@use 'sass:color';
+
+.alert {
+  padding: 15px;
+  border-radius: 5px;
+  margin: 15px 0px;
+  font-size: 15px;
+}
+
+.alert-info {
+  @extend .alert;
+  background: $info-bg;
+  color: color.adjust($info-bg, $lightness: -55%);
+}
+
+.alert-success {
+  @extend .alert;
+  background: $success-bg;
+  color: color.adjust($success-bg, $lightness: -55%);
+}
+
+.alert-error {
+  @extend .alert;
+  background: $error-bg;
+  color: color.adjust($error-bg, $lightness: -55%);
+}

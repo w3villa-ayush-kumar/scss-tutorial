@@ -1,0 +1,21 @@
+@use "../abstracts" as *;
+@use "sass:color";
+
+
+.button-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $section-gap + 5px;
+
+  margin: $radius * 75 {
+    top: $radius * 5;
+    bottom: $radius * 2;
+  }
+
+  background: color.adjust($primary, $lightness: 45%);
+  border: 1px solid color.adjust($primary, $lightness: -10%);
+  border-radius: if($rounded-corners, $radius, null);
+  padding: calc(#{$radius} * 1.5);
+  flex-wrap: wrap;
+}
